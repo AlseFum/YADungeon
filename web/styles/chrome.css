@@ -1,0 +1,117 @@
+/* 同一套九切片供宿主面板、设置与内容包组件共用。 */
+.app-root {
+  --ink: #f6f1d9;
+  --ink-dim: #d1cbb9;
+  --ink-faint: #aba794;
+  --gold: #ffdd67;
+  --gold-hi: #ffff55;
+  --gold-deep: #aa793b;
+  --panel: #2b2d28;
+  --panel-2: #393b33;
+  --panel-3: #191b19;
+  --line: #77796b;
+  --line-soft: #505247;
+  --teal: #72daca;
+  --stone-button: url('/assets/interfaces/derived/button-grey.png');
+  --red-button: url('/assets/interfaces/derived/button-red.png');
+  --inlay: inset 0 2px #10110f, inset 2px 0 #141512, 0 2px #55574b;
+}
+
+.app-root :is(.icon-btn:not(.icon-btn--ghost), .cv-button, .run-tabs button, .hero-tabs button, .item-action, .context-hint, .start-close, .seed-field__dice) {
+  border: 4px solid transparent;
+  border-image: var(--stone-button) 2 fill / 4px stretch;
+  border-radius: 0;
+  image-rendering: pixelated;
+  font-family: var(--font-pixel);
+  text-shadow: 1px 2px #17140f;
+  box-shadow: 0 2px #0a0a09;
+  color: var(--ink);
+  background: transparent;
+  transition: filter 90ms, transform 75ms;
+}
+
+.app-root :is(.icon-btn--primary, .icon-btn--danger, .item-action.danger, .context-hint--stairs, .cv-confirm:enabled, .cv-button[aria-pressed='true'], .run-tabs button[aria-pressed='true'], .hero-tabs button[aria-pressed='true']) {
+  border-image-source: var(--red-button);
+  color: var(--gold-hi);
+}
+
+.app-root :is(.icon-btn, .cv-button, .run-tabs button, .hero-tabs button, .item-action, .context-hint):enabled:active {
+  filter: brightness(1.2);
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.title-screen .title-menu .icon-btn {
+  font-size: 17px;
+  min-height: 50px;
+  gap: 12px;
+  letter-spacing: .05em;
+}
+
+.title-screen .title-version { color: #ccc4ac; text-shadow: 1px 2px #030303; }
+.app-root .panel-layer { backdrop-filter: none; }
+.app-root .pixel-panel { filter: drop-shadow(0 5px #060604b3); }
+.app-root :is(.pixel-panel__head h2, .start-dialog__title h1, .section-head h3, .cv-layout h3, .run-group > summary) {
+  color: var(--gold-hi);
+  font-family: var(--font-pixel);
+  text-shadow: 1px 2px #11110f;
+}
+
+.app-root :is(.run-order, .run-input, .cv-field select, .cv-field input:not([type='checkbox']), .seed-field__row input) {
+  background: var(--panel-3);
+  border-radius: 0;
+  border: 1px solid #171812;
+  box-shadow: var(--inlay);
+}
+
+.app-root :is(.cv-field select, .run-input, .seed-field__row input):focus-visible { outline-color: var(--gold); }
+.app-root .start-step { font-size: 12px; color: var(--ink-dim); }
+.app-root .start-back { font-size: 14px; }
+
+/* 生命条和内容包资源条使用硬边高光，避免圆角和模糊遮住数字。 */
+.game-screen :is(.status-pane, .menu-pane) { filter: drop-shadow(0 3px #0009); }
+.game-screen .hero-emblem { background: #181b18; box-shadow: var(--inlay); }
+.game-screen .hero-hp .hp-bar { height: 14px; }
+.game-screen .hp-bar {
+  border-radius: 0;
+  border-color: #11110e;
+  background: #3d1815;
+  box-shadow: 0 1px #666759;
+}
+.game-screen .hp-bar__fill {
+  background: #c62c25;
+  box-shadow: inset 0 2px #f9694d, inset 0 -2px #831b16;
+}
+.game-screen .hp-bar__label { text-shadow: 1px 1px #080808; color: white; }
+.game-screen .hero-buff { font-size: 11px; }
+.app-root .cv-meter progress { appearance: none; border: 1px solid #12130f; background: #131611; }
+.app-root .cv-meter progress::-webkit-progress-bar { background: #131611; }
+.app-root .cv-meter progress::-webkit-progress-value { background: var(--meter-color, var(--teal)); box-shadow: inset 0 2px #ffffff55, inset 0 -2px #0005; }
+.app-root .cv-meter progress::-moz-progress-bar { background: var(--meter-color, var(--teal)); }
+
+@media (max-height: 440px) and (orientation: landscape) {
+  .title-screen .title-lockup { flex-direction: row; gap: 24px; width: min(840px, 100%); }
+  .title-screen .wordmark, .title-screen .title-menu { width: calc(50% - 12px); margin: 0; }
+  .title-screen .title-lockup:has(.resume-error) { flex-wrap: wrap; justify-content: center; }
+  .title-screen .title-menu .icon-btn { font-size: 14px; padding-inline: 3px; gap: 4px; }
+}
+
+/* 插槽只决定所在位置的外观，包不需要提供 CSS。 */
+.content-view[data-slot="hero.stats"], .content-view[data-slot="item.detail"] {
+  padding: 6px 10px;
+  margin-block: 4px;
+  background: var(--panel-3);
+  box-shadow: var(--inlay);
+}
+.content-view[data-slot="hud.meters"]:not(:has(.cv-meter--compact)) {
+  padding: 2px 5px 4px;
+  font-size: 12px;
+  border: 5px solid transparent;
+  border-image: url('/assets/interfaces/derived/window.png') 6 fill / 5px stretch;
+}
+.content-view[data-slot="play.actions"] { display: contents; }
+.app-root [data-slot="play.actions"] .cv-button {
+  color: var(--gold-hi);
+  text-shadow: 1px 1px #000;
+}
+.content-layer .content-view > .cv-text:first-child { color: var(--gold); }

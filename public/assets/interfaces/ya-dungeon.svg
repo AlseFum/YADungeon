@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 45" shape-rendering="crispEdges">
+  <title>YA DUNGEON</title>
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#fffac6"/><stop offset=".16" stop-color="#f3db94"/><stop offset=".16" stop-color="#dbb56a"/><stop offset=".54" stop-color="#c28a41"/><stop offset=".54" stop-color="#aa642a"/><stop offset="1" stop-color="#ebac49"/>
+    </linearGradient>
+    <path id="letters" fill-rule="evenodd" d="M4 15h13v2h2v2h2v14h-2v2h-2v2H4v-3h1V18H4z M10 19v14h4v-2h2V21h-2v-2z
+    M24 15h7v3h-1v13h2v2h3v-2h2V18h-1v-3h7v3h-1v15h-2v2h-2v2h-9v-2h-2v-2h-2V18h-1z
+    M46 15h6v3h2v4h2v4h2V15h5v22h-5v-3h-2v-4h-2v-4h-3v11h-5z
+    M70 15h11v2h2v5h-5v-3h-5v2h-2v10h2v2h5v-5h-4v-4h9v13H70v-2h-2v-2h-2V19h2v-2h2z
+    M86 15h16v6h-4v-2h-6v5h7v4h-7v5h6v-2h4v6H86v-3h1V18h-1z
+    M109 15h9v2h2v2h2v14h-2v2h-2v2h-9v-2h-2v-2h-2V19h2v-2h2z M112 19v2h-2v10h2v2h3v-2h2V21h-2v-2z
+    M125 15h6v3h2v4h2v4h2V15h5v22h-5v-3h-2v-4h-2v-4h-3v11h-5z"/>
+    <path id="crest" d="M61 2h3v4h1v1h2V6h1V2h3v5h-1v2h-2v3h-4V9h-2V7h-1z M74 4h2V2h5v2h2v8h-3V9h-3v3h-3z M77 5v2h3V5z" fill-rule="evenodd"/>
+    <path id="wing" d="M20 7h27V5h5V3h3v2h2v4h-2v2h-3V9H20z"/>
+  </defs>
+  <g fill="#120e12" stroke="#120e12" stroke-width="3"><use href="#letters" y="4"/><use href="#letters"/><use href="#crest"/><use href="#wing"/><use href="#wing" transform="translate(144 0) scale(-1 1)"/></g>
+  <g fill="#b98547"><use href="#wing"/><use href="#wing" transform="translate(144 0) scale(-1 1)"/></g>
+  <path fill="#ffdf79" d="M52 5h3v3h-3zM89 5h3v3h-3zM26 7h21v1H26zM97 7h21v1H97z"/>
+  <use href="#crest" fill="#fff0a1"/>
+  <use href="#letters" y="4" fill="#552b21"/><use href="#letters" y="2" fill="#87421e"/><use href="#letters" y="-1" fill="#fff5ba"/><use href="#letters" fill="url(#stone)"/>
+  <path fill="#fff2b0" d="M5 15h9v1H5zM25 15h5v1h-5zM47 15h4v1h-4zM71 15h9v1h-9zM87 15h14v1H87zM110 15h7v1h-7zM126 15h4v1h-4z"/>
+  <path fill="#6c371e" d="M17 23h2v1h-2zM18 24h3v1h-3zM26 29h2v1h-2zM46 21h2v1h-2zM79 31h2v1h-2zM92 33h2v1h-2zM93 34h1v3h-1zM118 26h4v1h-4zM137 19h2v1h-2z"/>
+</svg>

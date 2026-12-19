@@ -1,0 +1,25 @@
+{
+  "name": "yadungeon",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "bot": "node scripts/run.js",
+    "bot:test": "node --test scripts/__test__/bot.test.js",
+    "test": "node --test \"**/__test__/*.test.js\"",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "preview:web": "vite preview --port 6013 --strictPort"
+  },
+  "dependencies": {
+    "vue": "^3.5.43"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.9",
+    "fake-indexeddb": "^6.2.9",
+    "vite": "^8.3.3"
+  }
+}

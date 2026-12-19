@@ -1,0 +1,301 @@
+/* 设置和开局共用现有面板、按钮、开关和像素字。 */
+.run-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.run-tabs button {
+  flex: 1;
+  min-height: 44px;
+  padding: 4px;
+  color: var(--ink-dim);
+  font: 14px var(--font-pixel);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.run-tabs--scope button {
+  font: 13px var(--font-ui);
+}
+
+.run-tabs button[aria-pressed='true'] {
+  color: var(--gold-hi);
+  background: var(--panel-2);
+  border-color: var(--gold-deep);
+  box-shadow: inset 0 -2px var(--gold);
+}
+
+.run-tabs button:hover,
+.run-tabs button:active,
+.run-group > summary:hover,
+.run-choice:hover {
+  color: var(--ink);
+  background: var(--panel-2);
+}
+
+.run-settings,
+.run-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.run-settings .setting-row__text,
+.run-settings .setting-row__text strong {
+  min-width: 0;
+  font-size: 13px;
+}
+
+.run-hint,
+.run-order,
+.run-lock,
+.run-error,
+.run-group small {
+  display: block;
+  color: var(--ink-dim);
+  font: 12px/1.6 var(--font-ui);
+}
+
+.run-hint:empty {
+  display: none;
+}
+
+.run-order {
+  padding: 6px 10px;
+  background: var(--panel-3);
+  border-left: 2px solid var(--gold-deep);
+}
+
+.run-order span {
+  display: block;
+  color: var(--ink);
+}
+
+.run-lock {
+  color: var(--gold-hi);
+}
+
+.run-settings strong .run-lock {
+  display: inline;
+  margin-left: 4px;
+}
+
+.run-error {
+  padding: 8px;
+  color: #ffb6a4;
+  background: var(--panel-3);
+  border-left: 2px solid var(--red);
+}
+
+.run-group {
+  min-width: 0;
+  border: 8px solid transparent;
+  border-image: url('/assets/interfaces/derived/window.png') 6 fill / 8px stretch;
+  image-rendering: pixelated;
+  box-shadow: 0 3px #10110e;
+}
+
+.run-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  font: 16px var(--font-pixel);
+  cursor: pointer;
+  list-style: none;
+}
+.run-group > summary::-webkit-details-marker { display: none; }
+.run-group > summary small { margin-left: auto; font-family: var(--font-pixel); }
+.run-group[open] > summary { border-bottom: 2px solid #181915; box-shadow: 0 1px #626457; }
+.run-group[open] .run-chevron { transform: rotate(90deg); }
+.run-settings .run-option__head, .run-settings .setting-row__text strong {
+  font: 14px var(--font-pixel);
+  text-shadow: 1px 1px #11110e;
+}
+.run-option__head small { color: var(--gold); }
+.run-option__view .cv-row > button { flex: 1 1 76px; padding-inline: 4px; }
+
+.run-option {
+  padding: 0 10px 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.run-option__head,
+.run-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.run-option__head label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: 44px;
+}
+
+.run-option__head:has(input:enabled) label,
+.run-choice,
+.run-check,
+.run-range,
+select.run-input {
+  cursor: pointer;
+}
+
+.run-option__view[inert] {
+  opacity: 0.75;
+}
+
+.run-input,
+.run-check,
+.run-range {
+  font-family: var(--font-pixel);
+}
+
+.run-input,
+.run-range {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.run-input {
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--panel-3);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.run-input:invalid {
+  border-color: var(--red);
+}
+
+/* 复用游戏图集中的勾选框，保留原生表单焦点和键盘行为。 */
+.run-settings .run-check {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  background: url('/assets/interfaces/icons.png') -96px -64px / 512px 256px no-repeat;
+  image-rendering: pixelated;
+}
+.run-settings .run-check:checked { background-position-x: -128px; }
+
+/* 开关保留原生 checkbox 行为，滑块行程为 22px。 */
+.app-root input.switch {
+  width: 48px;
+  height: 26px;
+  border: 2px solid #151611;
+  box-shadow: var(--inlay);
+  background: #23251f;
+  touch-action: pan-y;
+  image-rendering: pixelated;
+}
+.app-root input.switch:checked { background: #597333; }
+.app-root input.switch::after {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 4px solid transparent;
+  border-image: var(--stone-button) 2 fill / 4px stretch;
+  transform: translateX(var(--slide, 0px));
+  transition: transform 140ms ease-out;
+}
+.app-root input.switch:checked::after {
+  border-image-source: var(--red-button);
+  transform: translateX(var(--slide, 22px));
+}
+.app-root input.switch[data-dragging]::after { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .app-root input.switch::after { transition: none; }
+}
+.run-settings input:disabled, .run-settings select:disabled { opacity: .55; cursor: not-allowed; }
+.run-range {
+  appearance: none;
+  background: linear-gradient(#10120e 0 25%, #847348 25% 50%, #584523 50% 75%, #10120e 75%) center / 100% 8px no-repeat;
+  image-rendering: pixelated;
+}
+.run-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 28px;
+  border: 4px solid transparent;
+  border-image: var(--red-button) 2 fill / 4px stretch;
+}
+.run-range::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  border: 4px solid transparent;
+  border-image: var(--red-button) 2 fill / 4px stretch;
+  border-radius: 0;
+}
+.run-settings .run-input:invalid { outline: 2px solid var(--red); }
+.run-settings .run-lock { color: var(--gold); text-shadow: 1px 1px #151611; }
+
+.run-choices {
+  display: grid;
+  gap: 4px;
+}
+
+.run-choices.is-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(124px, 100%), 1fr));
+}
+
+.run-choice {
+  padding: 6px 8px;
+  border: 4px solid transparent;
+  border-image: var(--stone-button) 2 fill / 4px stretch;
+  font-family: var(--font-pixel);
+  text-shadow: 1px 1px #10110e;
+}
+
+.run-choice:has(:checked) {
+  border-image-source: var(--red-button);
+  color: var(--gold-hi);
+}
+
+.run-option > .run-hint:not(:empty) {
+  margin-block: 4px;
+}
+
+.start-form .run-settings {
+  --panel: #2b2e29;
+  --panel-2: #353830;
+  --panel-3: #23261f;
+  --line: #5b5d52;
+  --line-soft: #474a41;
+  margin-top: 12px;
+}
+
+.start-wrap,
+.title-modal:has(.settings-body),
+.panel-layer:has(.settings-body) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.start-form .seed-field__row:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .run-input,
+  .start-form .seed-field input {
+    font-size: 16px;
+  }
+
+  .start-close {
+    width: 44px;
+    height: 44px;
+  }
+}

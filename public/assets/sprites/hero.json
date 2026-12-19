@@ -1,0 +1,96 @@
+{
+  "cell": [
+    12,
+    15
+  ],
+  "anims": {
+    "idle": {
+      "fps": 4,
+      "frames": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        2
+      ],
+      "loop": true
+    },
+    "run": {
+      "fps": 13,
+      "frames": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "loop": true
+    },
+    "attack": {
+      "fps": 18,
+      "frames": [
+        7,
+        8,
+        9,
+        10,
+        0
+      ],
+      "loop": false
+    },
+    "die": {
+      "fps": 12,
+      "frames": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "loop": false
+    },
+    "zap": {
+      "fps": 14,
+      "frames": [
+        7,
+        9,
+        9,
+        10,
+        0
+      ],
+      "loop": false
+    },
+    "operate": {
+      "fps": 10,
+      "frames": [
+        16,
+        17,
+        16,
+        17,
+        0
+      ],
+      "loop": false
+    },
+    "fly": {
+      "fps": 6,
+      "frames": [
+        18,
+        4,
+        18,
+        6
+      ],
+      "loop": true
+    },
+    "read": {
+      "fps": 9,
+      "frames": [
+        19,
+        20,
+        20,
+        20,
+        19,
+        0
+      ],
+      "loop": false
+    }
+  }
+}

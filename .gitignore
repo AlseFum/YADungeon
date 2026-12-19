@@ -1,0 +1,31 @@
+node_modules/
+dist/
+.vite/
+__pycache__/
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Test and tooling output
+coverage/
+.nyc_output/
+.cache/
+.eslintcache
+
+# 世界存档（TUI 导出 / 调试桥 / 游戏内「保存到 public/」写的都是这类文件）
+public/*.json
+
+# 本机显示偏好（dock 布局等），不跟着仓库走
+tuivue/model/store/.settings.json
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.research/

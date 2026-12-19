@@ -1,0 +1,374 @@
+@font-face {
+  font-family: 'Fusion Pixel';
+  src: url('/assets/fonts/fusion-pixel-sc.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --ink: #eee5d2;
+  --ink-dim: #b9b09d;
+  --ink-faint: #948c7c;
+  --gold: #d7b779;
+  --gold-hi: #f0d49a;
+  --gold-deep: #8a6a36;
+  --panel: #161d1b;
+  --panel-2: #1d2622;
+  --panel-3: #0b1214;
+  --line: #46544a;
+  --line-soft: #2b3831;
+  --green: #7ac47f;
+  --red: #c8553d;
+  --teal: #6fb6a3;
+  --font-pixel: 'Fusion Pixel', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', monospace;
+  --font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, 'Fusion Pixel', sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overscroll-behavior: none;
+  background: #080e13;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+::selection {
+  background: rgba(215, 183, 121, 0.28);
+  color: #fff8e8;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #101b1a 0%, #0a1113 58%, #070c10 100%);
+}
+
+/* ---------- 启动 ---------- */
+.boot-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background:
+    radial-gradient(60% 40% at 50% 42%, rgba(215, 183, 121, 0.08), transparent 70%),
+    #050a08;
+}
+
+.boot-mark {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-pixel);
+}
+
+.boot-mark__ya {
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+}
+
+.boot-mark__dungeon {
+  color: var(--ink);
+  font-size: 34px;
+  letter-spacing: 0.1em;
+}
+
+.boot-line {
+  color: var(--ink-faint);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+.boot-line--muted {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.boot-bar {
+  position: relative;
+  width: 168px;
+  height: 3px;
+  overflow: hidden;
+  background: #1b2621;
+}
+
+.boot-bar i {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: boot-sweep 1.2s ease-in-out infinite;
+}
+
+@keyframes boot-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(330%); }
+}
+
+.boot-screen--error {
+  padding: 24px;
+  text-align: center;
+}
+
+.boot-screen--error pre {
+  max-width: 640px;
+  padding: 14px;
+  overflow: auto;
+  color: #e8b4a6;
+  font-size: 12px;
+  text-align: left;
+  background: #1a0f0d;
+  border: 1px solid #5b2f27;
+}
+
+/* ---------- 像素按钮 ---------- */
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: #f1ecda;
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
+  background: transparent;
+  border: 4px solid transparent;
+  border-image: url('/assets/interfaces/derived/button-grey.png') 2 fill / 4px / 0 stretch;
+  border-radius: 0;
+  box-shadow: none;
+  image-rendering: pixelated;
+  transition: filter 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+
+.icon-btn::before,
+.icon-btn::after {
+  display: none;
+}
+
+.icon-btn:hover:not(:disabled) {
+  color: #ffffff;
+  filter: brightness(1.16);
+}
+
+.icon-btn:active:not(:disabled) {
+  filter: brightness(1.24);
+  transform: translateY(1px);
+}
+
+.icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.icon-btn.is-block {
+  display: flex;
+  width: 100%;
+}
+
+.icon-btn--primary {
+  color: #ffff44;
+  text-shadow:
+    1px 1px 0 rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(215, 183, 121, 0.22);
+}
+
+.icon-btn--primary:hover:not(:disabled) {
+  color: #ffff88;
+}
+
+.icon-btn--danger {
+  color: #f0b6a4;
+  border-image-source: url('/assets/interfaces/derived/button-red.png');
+}
+
+.icon-btn--danger:hover:not(:disabled) {
+  color: #ffd8cd;
+}
+
+.icon-btn--ghost {
+  color: var(--ink-dim);
+  border-color: transparent;
+  border-image: none;
+  text-shadow: none;
+}
+
+.icon-btn--ghost:hover:not(:disabled) {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.045);
+  filter: none;
+}
+
+.game-icon,
+.item-glyph {
+  display: inline-block;
+  flex: none;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.item-glyph--text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  line-height: 1;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 4px;
+  color: var(--ink-dim);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+}
+
+/* ---------- 生命条 ---------- */
+.hp-bar {
+  position: relative;
+  height: 15px;
+  overflow: hidden;
+  background: #3b2427;
+  border: 1px solid #5f3835;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.47);
+}
+
+.hp-bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #a94e48, #de8a67);
+  box-shadow: inset 0 1px 0 rgba(255, 197, 160, 0.27);
+  transition: width 0.28s ease;
+}
+
+.hp-bar--danger {
+  border-color: #b05c4c;
+  outline: 1px solid rgba(239, 155, 128, 0.6);
+  outline-offset: 2px;
+}
+
+.hp-bar__label {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 4px;
+  color: #f3ead7;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.87);
+  pointer-events: none;
+}
+
+.hp-bar__cap {
+  color: #c7c0ae;
+}
+
+.hp-bar--compact {
+  height: 9px;
+}
+
+/* ---------- 过渡 ---------- */
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
