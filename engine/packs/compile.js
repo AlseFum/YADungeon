@@ -2,6 +2,7 @@ import { ArctScope, Category } from '../arct/index.js'
 import { isFunction, isObject, isPromise, isString } from '../../lib/type.js'
 import { createBus, on } from '../../lib/pipeline.js'
 import { stringToFn } from '../../lib/hook.js'
+import { installFactories, resolveHooks } from './factories.js'
 import { installAchievements } from './achievements.js'
 import { installEndings } from './endings.js'
 import { compileFacets } from '../facet/compile.js'
@@ -84,7 +85,8 @@ const applyDecl = (content, decl, mergers, packId = null) => {
     if (key === 'listeners') { installListeners(content['hooks'], value, packId); continue }
     if (Category.get(key)) {
       for (const [name, spec] of Object.entries(value ?? {})) {
-        content.arcts.declare(key, spec?.kind ?? name, spec)
+        const resolved = resolveHooks(spec, `${packId}.${key}.${name}`)
+        content.arcts.declare(key, resolved.kind ?? name, resolved)
       }
       continue
     }
@@ -93,22 +95,26 @@ const applyDecl = (content, decl, mergers, packId = null) => {
   return content
 }
 
+const enginePrelude = { id: 'engine' }
+
 // arct 继承需要按顺序可见；参数补丁和跨包界面引用在所有定义到齐后统一检查。
 function compilation(manifest, { onWarn = console.warn, mergers = {}, prelude = null }) {
   const packs = resolveManifest(manifest, onWarn)
   const content = createEmptyContent()
   const declarations = []
-  const apply = (pack, decl) => {
-    const { options, optionPatches, ui, facets, facetQueries, assets, materials, assetPatches, ...tables } = decl ?? {}
+  const apply = (owner, decl) => {
+    const pack = owner.id
+    const { hookFactory, options, optionPatches, ui, facets, facetQueries, assets, materials, assetPatches, ...tables } = decl ?? {}
+    installFactories(owner, hookFactory)
     declarations.push({ pack, options, optionPatches, ui, facets, facetQueries, assets, materials, assetPatches })
     applyDecl(content, tables, mergers, pack)
   }
-  if (prelude) apply('engine', prelude)
+  if (prelude) apply(enginePrelude, prelude)
   return {
     packs,
     load: pack => pack.load({ hasPack: id => packs.some(p => p.id === id), content, arcts: content.arcts, scope: content.arcts }),
     add(pack, decl) {
-      apply(pack.id, decl)
+      apply(pack, decl)
       content.packs.push(pack.id)
     },
     finish() {

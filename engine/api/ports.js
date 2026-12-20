@@ -1,5 +1,7 @@
 /*
   assemble({ app, onWarn }) 由宿主提供能力。onWarn(message) 接收装配警告。
+  installJsonPack(json, { trustedKeys, approve }) 在装配前单独调用，不把授权交给内容包。
+  trustedKeys: Map<string, CryptoKey>；approve({ id, signatureSource, digest, hookFactory }): boolean | Promise<boolean>。
   app.log(text): void
   app.ended(ending): void —— 结算事件完成后的宿主通知。
   app.loadLevel(key): Promise<PausedLevel> —— world.levels[key] 为 null 时按需读回。

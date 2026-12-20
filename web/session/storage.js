@@ -5,6 +5,7 @@ const PREFIX = 'yadungeon.web.v2.'
 export const KEYS = {
   debugMacros: `${PREFIX}debug-macros`,
   settings: `${PREFIX}settings`,
+  localPacks: `${PREFIX}local-packs`,
   runSettings: `${PREFIX}run-settings`
 }
 

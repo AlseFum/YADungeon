@@ -7,6 +7,7 @@ import { loadQuickSlots, resetQuickSlots, pruneQuickSlots, openQuickPicker, defa
 import { normalizeSaveSlot, SAVE_SLOT_IDS } from './save-slots.js'
 import { requestModal, openView } from './content-ui.js'
 import { runSettings } from './run-settings.js'
+import { restoreLocalPacks } from './local-packs.js'
 import { act, checkEnd } from './run.js'
 
 let bootPromise = null
@@ -35,6 +36,7 @@ export function boot() {
   if (bootPromise) return bootPromise
   bootPromise = (async () => {
     await initStorage()
+    await restoreLocalPacks()
     loadQuickSlots()
     try {
       const runtime = await assemble({

@@ -8,6 +8,7 @@ import {
 import GameIcon from './GameIcon.vue'
 import IconButton from './IconButton.vue'
 import RunOption from './RunOption.vue'
+import LocalPacks from './LocalPacks.vue'
 import '../styles/run-settings.css'
 
 const props = defineProps({
@@ -24,9 +25,9 @@ const groupNames = {
   runtime: '局内'
 }
 const groupIcons = { 'newRun.hero': 'stats', 'newRun.world': 'depth', 'newRun.rules': 'journal', 'newRun.advanced': 'prefs' }
-const catalog = packCatalog()
-const names = new Map(catalog.map(pack => [pack.id, pack.label || pack.id]))
-const packNames = ids => ids.map(id => names.get(id) || id).join('、')
+const catalog = shallowRef(packCatalog())
+const names = computed(() => new Map(catalog.value.map(pack => [pack.id, pack.label || pack.id])))
+const packNames = ids => ids.map(id => names.value.get(id) || id).join('、')
 const manifest = shallowRef([])
 const preview = shallowRef(null)
 const values = shallowRef({})
@@ -51,7 +52,7 @@ const reset = () => {
   saved = props.current ? currentSettings() : runSettings()
   values.value = {}
   const original = saved?.manifest || []
-  const missing = catalog.filter(pack => pack.required && !original.includes(pack.id))
+  const missing = catalog.value.filter(pack => pack.required && !original.includes(pack.id))
   manifest.value = props.current ? original : [...missing.map(pack => pack.id), ...original]
   refresh()
   if (preview.value) saved = { manifest: original, values: preview.value.values }
@@ -59,9 +60,13 @@ const reset = () => {
 reset()
 
 const packs = computed(() => [
-  ...catalog,
-  ...manifest.value.filter(id => !names.has(id)).map(id => ({ id, description: '内容包不可用，请取消勾选。' }))
+  ...catalog.value,
+  ...manifest.value.filter(id => !names.value.has(id)).map(id => ({ id, description: '内容包不可用，请取消勾选。' }))
 ])
+const imported = () => {
+  catalog.value = packCatalog()
+  refresh()
+}
 const togglePack = (id, checked) => {
   manifest.value = checked ? [...manifest.value, id] : manifest.value.filter(item => item !== id)
   refresh()
@@ -156,6 +161,7 @@ defineExpose({ profession, save })
       {{ current ? '本局' : '下次开局' }} · 加载顺序
       <span>{{ preview.manifest.map(id => names.get(id) || id).join(' → ') || '无' }}</span>
     </p>
+    <LocalPacks v-if="props.packs" :manifest="manifest" :dirty="dirty" @imported="imported" />
     <div v-if="props.packs" class="setting-list">
       <label v-for="pack in packs" :key="pack.id" class="setting-row">
         <span class="setting-row__text">

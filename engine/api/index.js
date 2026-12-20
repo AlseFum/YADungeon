@@ -22,6 +22,8 @@ export * as query from './query.js'
 
 export { resolveOptions, optionState } from '../packs/options.js'
 export { listPacks, registerPack } from '../packs/registry.js'
+export { defineJsonPack, installJsonPack } from '../packs/json.js'
+export { factoryMessage } from '../packs/signature.js'
 export { resolveManifest } from '../packs/manifest.js'
 
 const CORE_PACKS = [core, original, demo, tides]

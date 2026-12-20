@@ -1,0 +1,13 @@
+{
+  "id": "wait-gold",
+  "label": "点石成金",
+  "description": "示例：每等待一回合获得 2 枚金币。",
+  "requires": ["core"],
+  "hookFactory": {
+    "wait-gold.grant": {
+      "rules": { "amount": { "short": "a" } },
+      "handler": "({ values }) => ({ world }) => { world.gold = (world.gold ?? 0) + values.amount }"
+    }
+  },
+  "listeners": { "wait:rest": "wait-gold.grant --amount 2" }
+}
