@@ -4,7 +4,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { assetManager } from '../session/game.js'
 import { BoardAnimation } from '../render/animation.js'
 import { applyFacing } from '../render/facing.js'
-import { MAX_ZOOM, MIN_ZOOM, drawBoard, layoutOf, posAt } from '../render/render.js'
+import { MAX_ZOOM, MIN_ZOOM, drawBoard, entryZoom, layoutOf, posAt } from '../render/render.js'
 import { motionOn, settings } from '../session/settings.js'
 
 const props = defineProps({
@@ -34,7 +34,7 @@ let suppressClick = false
 let movingTimer = 0
 
 function cameraOpts() {
-  return { zoom: zoom.value, cx: cam.cx, cy: cam.cy }
+  return { zoom: zoom.value, cx: cam.cx, cy: cam.cy, freeCenter: true }
 }
 
 function currentLayout() {
@@ -57,24 +57,16 @@ function centerOnHero() {
   lastDraw = 0
 }
 
+function frameEntry() {
+  zoom.value = entryZoom(canvas.value, props.world)
+  centerOnHero()
+}
+
 function clampCamera() {
   const map = props.world?.curLevel
-  const layout = currentLayout()
-  if (zoom.value <= MIN_ZOOM || !map || !layout.cell) return
-  const top = Math.min(118, layout.h * 0.14)
-  const availH = Math.max(40, layout.h - top - Math.min(196, layout.h * 0.24))
-  if (layout.mw > layout.w) {
-    const half = layout.w / (2 * layout.cell)
-    cam.cx = Math.min(map.width - half, Math.max(half, cam.cx))
-  } else {
-    cam.cx = map.width / 2
-  }
-  if (layout.mh > availH) {
-    const half = availH / (2 * layout.cell)
-    cam.cy = Math.min(map.height - half, Math.max(half, cam.cy))
-  } else {
-    cam.cy = map.height / 2
-  }
+  if (!map) return
+  cam.cx = Math.min(map.width - 0.5, Math.max(0.5, cam.cx))
+  cam.cy = Math.min(map.height - 0.5, Math.max(0.5, cam.cy))
 }
 
 function ensureHeroVisible() {
@@ -283,6 +275,7 @@ watch(
   () => {
     anim.reset()
     facing.clear()
+    frameEntry()
   }
 )
 
@@ -332,7 +325,7 @@ onMounted(() => {
   // 开局没有 VFX 批次，也要先把时间线绑到当前层；否则 sample() 没有地图，
   // 会把英雄按 (0,0) 回退到地图左上角。
   anim.bind(props.world)
-  centerOnHero()
+  frameEntry()
   observer = new ResizeObserver(() => {
     lastDraw = 0
   })

@@ -88,6 +88,7 @@ const recipeById = (world, id) => {
 
 const chooseRecipe = async ctx => {
   if (Object.hasOwn(ctx.payload, 'recipeId')) return
+  if (!nearAlchemy(ctx.world)) return ctx.reject('要站在炼金台旁边才能炼制')
   const reply = await ctx.ui.modal({
     view: 'original.recipePicker', props: { hint: '选定配方后立即炼制一瓶，消耗一回合。' }
   })

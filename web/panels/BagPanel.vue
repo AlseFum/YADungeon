@@ -184,6 +184,7 @@ function storeItem() {
   <PixelPanel
     ref="bagPanel"
     title="背包"
+    icon="backpack"
     tone="bag"
     :class="{ 'is-open': !!selected && !narrow }"
     :inert="narrow && !!selected ? '' : undefined"

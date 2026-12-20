@@ -1,6 +1,6 @@
 <script setup>
 import { textureStyle } from '../session/texture.js'
-import { COMMAND, neighbours, xOf, yOf, label, cellAt, statusesOf } from '../session/engine.js'
+import { COMMAND, label, cellAt, statusesOf } from '../session/engine.js'
 import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
 import {
   act,
@@ -15,7 +15,7 @@ import {
   triggerQuickSlot,
   viewContext
 } from '../session/game.js'
-import { stopWalk, walkTo } from '../session/walk.js'
+import { stairsHintFor, stopWalk, walkTo } from '../session/walk.js'
 import { dropOnSlot, onSlotClick, onSlotDown, onSlotUp, openPicker } from '../session/quick-bar.js'
 import { drag, setDropHandler } from '../session/drag.js'
 import { settings } from '../session/settings.js'
@@ -39,12 +39,7 @@ const onEntrance = tracked(() => !!hero.value && entrancePos.value === hero.valu
 // 后装配的玩法可以覆盖楼梯提示。实际可否换层仍由动作管线判定。
 const stairsHint = tracked(() => {
   if (!onExit.value && !onEntrance.value) return null
-  const dir = onExit.value ? 1 : -1
-  for (const group of Object.values(viewContext().queries ?? {}).reverse()) {
-    const hint = group.stairsHint?.(dir)
-    if (hint) return hint
-  }
-  return { visible: true, label: dir > 0 ? '下一层' : '上一层' }
+  return stairsHintFor(onExit.value ? 1 : -1)
 })
 const showStairs = computed(() => !!stairsHint.value?.visible)
 const stairsLabel = computed(() => stairsHint.value?.label)
@@ -93,13 +88,6 @@ function onCell(pos) {
   }
   if (game.busy) return
   if (!hero.value) return
-  if (pos === hero.value.pos) return
-  if (neighbours(map.value, hero.value.pos).includes(pos)) {
-    const dx = xOf(map.value, pos) - xOf(map.value, hero.value.pos)
-    const dy = yOf(map.value, pos) - yOf(map.value, hero.value.pos)
-    act({ type: COMMAND.MOVE, dx, dy })
-    return
-  }
   walkTo(pos)
 }
 

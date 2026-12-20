@@ -28,8 +28,10 @@ import {
   tracked
 } from '../session/game.js'
 import { parseDebugCommand, POSITIONAL, commandSignature } from '../session/debug-command.js'
+import OptionPicker from '../components/OptionPicker.vue'
 import DebugMacros from './DebugMacros.vue'
 import PixelPanel from '../components/PixelPanel.vue'
+import { vSlideSwitch } from '../components/slide-switch.js'
 
 defineEmits(['close'])
 
@@ -69,7 +71,16 @@ const itemKinds = debugCatalog('item')
 const statusKinds = debugCatalog('status')
 const terrains = debugTerrainNames()
 
+const catalogOptions = entries => entries.map(({ name, kind }) => ({ value: kind, label: `${name}（${kind}）` }))
+const spawnOptions = catalogOptions(charKinds)
+const itemOptions = catalogOptions(itemKinds)
+const statusOptions = catalogOptions(statusKinds)
+const terrainOptions = terrains.map(({ name, code }) => ({ value: name, label: `${name}（${code}）` }))
+const commandOptions = Object.entries(POSITIONAL).map(([value, args]) => ({ value, label: [value, ...args].join(' ') }))
+
 const tab = ref('overview')
+const showMapStats = ref(false)
+const showAdvanced = ref(false)
 const spawnKind = ref(charKinds[0]?.kind ?? '')
 const giveKind = ref(itemKinds[0]?.kind ?? '')
 const giveQty = ref(1)
@@ -202,6 +213,10 @@ function dispatchCommand({ type, payload }) {
 }
 
 const history = ref([])
+const historyOptions = computed(() => history.value.map(value => ({ value, label: value.replaceAll('\n', ' · ') })))
+function insertCommand(name) {
+  rawLine.value += (rawLine.value.trim() ? '\n' : '') + name + ' '
+}
 const running = ref(false)
 const signature = computed(() => {
   const name = rawLine.value.trim().split('\n').pop().split(/\s/)[0]
@@ -268,15 +283,18 @@ async function executeLine() {
           <div><dt>生命</dt><dd>{{ snap.hp }} / {{ snap.maxHp }}</dd></div>
           <div><dt>地形</dt><dd>{{ snap.tileName }}</dd></div>
         </dl>
-        <details class="debug-extra">
-          <summary>地图与状态 · {{ snap.rooms }} 房间 · {{ snap.entities }} 实体</summary>
-          <dl class="debug-stats">
+        <div class="debug-extra">
+          <label class="debug-switch-row">
+            <span>地图与状态 · {{ snap.rooms }} 房间 · {{ snap.entities }} 实体</span>
+            <input v-slide-switch v-model="showMapStats" type="checkbox" class="switch" role="switch" aria-controls="debug-map-stats" />
+          </label>
+          <dl v-show="showMapStats" id="debug-map-stats" class="debug-stats">
             <div class="debug-stats__wide"><dt>脚下</dt><dd>{{ snap.cellEntity ?? '—' }} / {{ snap.cellGround ?? '—' }}</dd></div>
             <div class="debug-stats__wide"><dt>地图</dt><dd>物品 {{ snap.items }} · 地面物 {{ snap.ground }} · 植物 {{ snap.plants }}</dd></div>
             <div class="debug-stats__wide"><dt>内容包</dt><dd>{{ snap.packs?.join(' + ') }}</dd></div>
             <div class="debug-stats__wide"><dt>状态</dt><dd>{{ snap.statuses?.join('、') || '无' }}</dd></div>
           </dl>
-        </details>
+        </div>
         <div class="debug-form">
           <label>金币 <input v-model="goldAmount" class="debug-input" type="number" min="0" /></label>
           <button class="item-action" :disabled="game.busy" @click="setGold">设为此值</button>
@@ -315,9 +333,7 @@ async function executeLine() {
         <template v-else>
           <h3>替换为</h3>
           <div class="debug-form">
-            <select v-model="terrainName" class="debug-select" aria-label="新地形">
-              <option v-for="entry in terrains" :key="entry.code" :value="entry.name">{{ entry.name }}（{{ entry.code }}）</option>
-            </select>
+            <OptionPicker v-model="terrainName" label="新地形" :options="terrainOptions" />
             <button class="item-action" :disabled="game.busy || !target" @click="setTerrain">应用地形</button>
           </div>
         </template>
@@ -326,26 +342,20 @@ async function executeLine() {
       <section v-else-if="tab === 'spawn'" id="debug-panel-spawn" class="debug-section" role="tabpanel" aria-label="生成">
         <h3>刷怪</h3>
         <div class="debug-form">
-          <select v-model="spawnKind" class="debug-select">
-            <option v-for="entry in charKinds" :key="entry.kind" :value="entry.kind">{{ entry.name }}（{{ entry.kind }}）</option>
-          </select>
+          <OptionPicker v-model="spawnKind" label="刷怪" :options="spawnOptions" />
           <button class="item-action" type="button" :disabled="game.busy || !spawnKind" @click="run('刷怪', () => debugSpawnNearby(spawnKind))">放在身边</button>
         </div>
 
         <h3>给物品</h3>
         <div class="debug-form">
-          <select v-model="giveKind" class="debug-select">
-            <option v-for="entry in itemKinds" :key="entry.kind" :value="entry.kind">{{ entry.name }}（{{ entry.kind }}）</option>
-          </select>
+          <OptionPicker v-model="giveKind" label="给物品" :options="itemOptions" />
           <label>× <input v-model="giveQty" class="debug-input debug-input--short" type="number" min="1" /></label>
           <button class="item-action" type="button" :disabled="game.busy || !giveKind" @click="giveItem">给予</button>
         </div>
 
         <h3>施加状态</h3>
         <div class="debug-form">
-          <select v-model="statusKind" class="debug-select">
-            <option v-for="entry in statusKinds" :key="entry.kind" :value="entry.kind">{{ entry.name }}（{{ entry.kind }}）</option>
-          </select>
+          <OptionPicker v-model="statusKind" label="施加状态" :options="statusOptions" />
           <button class="item-action" type="button" :disabled="game.busy || !statusKind" @click="run('施加状态', () => debugApplyStatus(statusKind))">施加于英雄</button>
         </div>
       </section>
@@ -367,14 +377,8 @@ async function executeLine() {
       <section v-else id="debug-panel-console" class="debug-section" role="tabpanel" aria-label="控制台">
         <DebugMacros v-model="rawLine" />
         <div class="debug-form">
-          <select class="debug-select" aria-label="插入命令" @change="rawLine += (rawLine.trim() ? '\n' : '') + $event.target.value + ' '; $event.target.value = ''">
-            <option value="" disabled selected>插入命令</option>
-            <option v-for="(args, name) in POSITIONAL" :key="name" :value="name">{{ name }} {{ args.join(' ') }}</option>
-          </select>
-          <select class="debug-select" aria-label="执行历史" :disabled="!history.length" @change="rawLine = $event.target.value; $event.target.value = ''">
-            <option value="" disabled selected>执行历史</option>
-            <option v-for="line in history" :key="line" :value="line">{{ line }}</option>
-          </select>
+          <OptionPicker model-value="" label="插入命令" :options="commandOptions" @update:model-value="insertCommand" />
+          <OptionPicker model-value="" label="执行历史" :options="historyOptions" @update:model-value="rawLine = $event" />
         </div>
         <div class="debug-form">
           <button class="item-action" :disabled="running || game.busy" @click="pickCell">地图选格</button>
@@ -386,14 +390,19 @@ async function executeLine() {
           <button class="item-action" @click="rawLine = ''">清空</button>
           <button class="item-action" :disabled="game.busy || running || !rawLine.trim()" @click="executeLine">{{ running ? '执行中' : '执行全部' }}</button>
         </div>
-        <details class="debug-advanced">
-          <summary>高级：命令名 + JSON</summary>
-          <div class="debug-form">
-            <input v-model="rawType" class="debug-input debug-input--command" placeholder="命令，例如 spawn" />
-            <button class="item-action" type="button" :disabled="game.busy" @click="executeRaw">执行</button>
+        <div class="debug-advanced">
+          <label class="debug-switch-row">
+            高级：命令名 + JSON
+            <input v-slide-switch v-model="showAdvanced" type="checkbox" class="switch" role="switch" aria-controls="debug-raw-command" />
+          </label>
+          <div v-show="showAdvanced" id="debug-raw-command">
+            <div class="debug-form">
+              <input v-model="rawType" class="debug-input debug-input--command" placeholder="命令，例如 spawn" />
+              <button class="item-action" type="button" :disabled="game.busy" @click="executeRaw">执行</button>
+            </div>
+            <textarea v-model="rawPayload" class="debug-console" rows="4" spellcheck="false" placeholder='参数，例如 {"kind":"mob.rat","pos":123}' />
           </div>
-          <textarea v-model="rawPayload" class="debug-console" rows="4" spellcheck="false" placeholder='参数，例如 {"kind":"mob.rat","pos":123}' />
-        </details>
+        </div>
       </section>
 
       <ol v-if="rows.length" class="debug-log" aria-label="调试结果">

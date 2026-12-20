@@ -264,6 +264,7 @@ export const TOOL_HANDLERS = {
     const pos = positionOf(world, payload)
     if (pos == null) throw new Error('传送需要 pos 或 x / y')
     if (!runtime.actions.move.place({ entity, pos })) throw new Error(`格子被占：${pos}`)
+    if (entity.id === world.heroId) observe(world)
     return { id: entity.id, kind: entity.kind, pos: entity.pos }
   },
 

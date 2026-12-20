@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#fff" opacity=".035" d="M0 0h2v1H0zM2 2h2v1H2z"/>
+      <path fill="#000" opacity=".08" d="M1 1h1v1H1zM3 3h1v1H3z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#weave)" d="M2 2h28v28H2z"/>
+  <path fill="#10110c" opacity=".7" d="M0 0h32v1H1v31H0zM2 2h28v1H3v27H2z"/>
+  <path fill="#090905" opacity=".25" d="M3 3h26v2H4v23H3z"/>
+  <path fill="#ffe3a1" opacity=".18" d="M1 31h30V1h1v31H1zM3 29h26V3h1v27H3z"/>
+  <path fill="#ffe3a1" opacity=".32" d="M1 1h6v1H2v5H1zM25 1h6v6h-1V2h-5zM1 25h1v5h5v1H1zM30 25h1v6h-6v-1h5z"/>
+</svg>

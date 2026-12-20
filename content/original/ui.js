@@ -1,6 +1,7 @@
 // 视图只读系统查询。工坊下达命令，弹窗只把配方 id 交还给等待中的命令。
 const text = value => ({ type: 'text', text: value })
 const workshopButton = () => ({ type: 'button', icon: 'flask', text: '炼金工坊', open: 'original.workshop' })
+const nearAlchemy = ({ queries }) => queries.alchemy.nearAlchemy()
 
 function recipeRow(recipe, picking) {
   const { id, outputName, inputs, batches, craftable } = recipe
@@ -66,10 +67,10 @@ export const ui = {
       },
       {
         id: 'brew',
-        visible: ({ queries }) => queries.alchemy.nearAlchemy(),
+        visible: nearAlchemy,
         render: () => ({ type: 'button', icon: 'journal', text: '选方炼制', command: { type: 'brew' } })
       },
-      { id: 'workshop', render: workshopButton }
+      { id: 'workshop', visible: nearAlchemy, render: workshopButton }
     ]
   }
 }

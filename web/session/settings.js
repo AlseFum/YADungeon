@@ -4,6 +4,7 @@ import { KEYS, readJson, writeJson } from './storage.js'
 const DEFAULTS = {
   motion: true,
   grid: false,
+  autoInteract: false,
   showLog: true
 }
 

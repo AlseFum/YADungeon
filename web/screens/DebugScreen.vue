@@ -9,7 +9,7 @@ import IconButton from '../components/IconButton.vue'
 import GameIcon from '../components/GameIcon.vue'
 
 const emit = defineEmits(['back'])
-const tools = ['地图生成', '材质浏览']
+const tools = ['地图生成', '材质预览']
 const tool = ref(0)
 const assets = computed(() => titleContent().preview)
 const catalog = packCatalog()

@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { frameAt } from '../art.js'
 import { buildLayers } from '../layers.js'
-import { MAX_ZOOM, drawBoard, layoutOf } from '../render.js'
+import { MAX_ZOOM, drawBoard, entryZoom, layoutOf } from '../render.js'
 
 const FILM = {
   rects: {
@@ -283,6 +283,20 @@ test('朝左时精灵水平镜像，朝右时保持原样', () => {
     assert.ok(!right.scales.some(([x]) => x === -1), '朝右不应镜像')
   } finally {
     globalThis.window = previous
+  }
+})
+
+test('进入游戏时手机和桌面均放大地图，边缘角色也在可用区域中央', () => {
+  const world = { curLevel: { width: 48, height: 48 } }
+  for (const [width, height] of [[375, 812], [1440, 900]]) {
+    const canvas = { getBoundingClientRect: () => ({ width, height }) }
+    const zoom = entryZoom(canvas, world)
+    const { cell, ox, oy } = layoutOf(canvas, world, { zoom, cx: 1.5, cy: 46.5, freeCenter: true })
+    assert.ok(zoom > 1 && zoom <= MAX_ZOOM)
+    assert.ok(cell >= 32 && cell <= 48)
+    assert.ok(Math.abs(ox + 1.5 * cell - width / 2) <= 0.5)
+    const mid = (height + Math.min(118, height * 0.14) - Math.min(196, height * 0.24)) / 2
+    assert.ok(Math.abs(oy + 46.5 * cell - mid) <= 0.5)
   }
 })
 

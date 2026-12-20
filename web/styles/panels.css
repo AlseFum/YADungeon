@@ -177,9 +177,22 @@
 }
 
 @media (min-width: 820px) {
-  .pixel-panel--bag.is-open {
-    width: min(900px, 100%);
+  .panel-layer:has(> .pixel-panel--bag) {
+    grid-template-columns: minmax(0, 1fr);
+    place-items: end;
+    padding: 16px;
   }
+
+  .pixel-panel--bag {
+    --bag-width: clamp(428px, 51vw, 508px);
+    width: calc(var(--bag-width) + 40px);
+    max-height: calc(100dvh - 32px);
+  }
+
+  .pixel-panel--bag.is-open {
+    width: min(calc(var(--bag-width) + 432px), 100%);
+  }
+
 }
 
 .pixel-panel--pause {
@@ -199,14 +212,25 @@
 
 .bag-main {
   min-width: 0;
+  --slot-lining: url('./bag-slot.svg') center / 100% 100% no-repeat;
+  --slot-brass: #ba9255;
+  --slot-dark: #23261f;
 }
 
-/* 参考背包的装备条：只有图标，没有名称与数值列。 */
+.bag-main :is(.bag-slot, .equipment-slot, .inventory-empty-slot) {
+  background: var(--slot-lining), var(--lining, #37392e);
+  image-rendering: pixelated;
+  border: 0;
+}
+
 .equipment-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 5px;
-  margin: 0 0 2px;
+  margin: 0 0 10px;
+  padding: 4px;
+  background: #201d16;
+  box-shadow: inset 0 1px #998054, inset 0 -1px #6b5638, 0 2px #191911;
 }
 
 .equipment-slot {
@@ -214,25 +238,32 @@
   height: 52px;
   padding: 0;
   overflow: hidden;
-  background: #34372f;
-  border: 1px solid #494e41;
+  --lining: #534532;
+  position: relative;
   place-items: center;
 }
 
-.equipment-slot:hover:not(:disabled) {
-  background: #3d4037;
-  border-color: #6d7062;
+.equipment-slot::before,
+.equipment-slot::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  background: var(--slot-brass);
+  clip-path: polygon(0 0, 100% 0, 100% 20%, 40% 20%, 40% 40%, 20% 40%, 20% 100%, 0 100%);
 }
 
-.equipment-slot.selected {
-  background: linear-gradient(150deg, #4a4a38, #343728);
-  border-color: #c7ad72;
-  box-shadow: inset 0 0 0 1px #d2b77955;
+.equipment-slot::before { top: 2px; left: 2px; }
+.equipment-slot::after { bottom: 2px; right: 2px; transform: rotate(180deg); }
+
+.equipment-slot:hover:not(:disabled), .bag-slot:hover {
+  --lining: #514b34;
 }
 
 .equipment-slot.empty {
-  background: #34372f;
-  border-style: dashed;
+  --lining: #393225;
+  --slot-brass: #93764a;
   cursor: default;
   opacity: 0.62;
 }
@@ -322,7 +353,11 @@
 .inventory-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2px 4px;
+  gap: 4px;
+}
+
+@media (min-width: 820px) {
+  .bag-main .inventory-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 
 .bag-slot {
@@ -331,17 +366,11 @@
   /* 从这里拖到快捷栏；不设 none，触屏上会被滚动抢走指针。 */
   touch-action: none;
   padding: 2px;
-  background: transparent;
-  border: 0;
   place-items: center;
 }
 
-.bag-slot:hover {
-  background: #3b3e35;
-}
-
 .bag-slot.is-bound {
-  box-shadow: inset 0 0 0 1px #8a6a36;
+  box-shadow: inset 0 -4px var(--slot-brass);
 }
 
 .bag-pick-hint {
@@ -370,9 +399,10 @@
   border-color: #8a6a36;
 }
 
-.bag-slot.selected {
-  background: linear-gradient(150deg, #4a4a38, #343728);
-  box-shadow: inset 0 0 0 1px #d2b77955;
+.bag-main .selected {
+  --lining: #60502f;
+  --slot-brass: var(--gold-hi);
+  box-shadow: inset 0 0 0 2px var(--gold-hi), inset 0 0 0 4px #916932;
 }
 
 .bag-slot:focus-visible,
@@ -405,9 +435,7 @@
 
 .inventory-empty-slot {
   min-height: 58px;
-  background: #34372f;
-  border: 1px solid #494e41;
-  box-shadow: inset 0 0 0 1px #00000033;
+  --lining: var(--slot-dark);
 }
 
 /* 详情：宽屏接在背包右侧；手机端另开一层 modal，背包内容保持原样。 */
@@ -555,28 +583,28 @@
 @media (min-width: 820px) {
   .bag.has-detail {
     display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) var(--bag-width);
     gap: 18px;
     align-items: start;
   }
 
   .bag.has-detail .bag-main {
-    display: block;
-    width: 340px;
-    min-width: 0;
+    grid-area: 1 / 2;
   }
 
   .bag.has-detail .inventory-detail-pane {
+    grid-area: 1 / 1;
+    align-self: stretch;
+    contain: size;
     position: sticky;
     top: 0;
-    height: 360px;
     min-height: 0;
-    max-height: 360px;
-    padding: 0 4px 0 16px;
+    max-height: calc(100dvh - 132px);
+    padding: 0 16px 0 4px;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    border-left: 1px solid #5b604f;
+    border-right: 1px solid #5b604f;
   }
 
 }
@@ -1203,7 +1231,6 @@
 }
 
 .debug-input,
-.debug-select,
 .debug-console {
   color: var(--ink);
   background: var(--panel-3);
@@ -1246,19 +1273,19 @@
   border-top: 1px dashed var(--line-soft);
 }
 
-.debug-advanced summary {
-  color: var(--ink-faint);
-  font-size: .8em;
+.debug-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--gold);
+  font-size: 13px;
   cursor: pointer;
 }
 
 .debug-advanced .debug-form {
   margin-top: 6px;
-}
-
-.debug-select {
-  max-width: 190px;
-  padding: 3px 5px;
 }
 
 .debug-console {
@@ -1377,7 +1404,7 @@
 .debug-sheet .debug-log { flex: none; overflow-wrap: anywhere; }
 .debug-sheet .debug-stats { gap: 4px 8px; margin-bottom: 6px; padding: 6px; line-height: 1.35; }
 .debug-stats dd { white-space: normal; overflow-wrap: anywhere; }
-.debug-sheet .debug-form .debug-select { flex: 1 1 100px; min-width: 0; max-width: 100%; }
+.debug-form > .picker { flex: 1 1 145px; }
 .debug-sheet .item-action { min-width: 44px; padding: 2px 6px; }
 .debug-sheet .muted { margin: 4px 0; font-size: 13px; line-height: 1.4; }
 .debug-sheet .debug-actions { gap: 4px; }
@@ -1391,5 +1418,4 @@
 }
 .debug-sheet .debug-form .item-action { width: auto; flex: 1 0 auto; }
 .debug-sheet .debug-rooms .item-action { width: 48px; flex: none; }
-.debug-extra summary { cursor: pointer; color: var(--gold); font-size: 13px; line-height: 44px; }
 .debug-extra + .debug-form, .debug-form + .debug-actions { margin-bottom: 6px; }

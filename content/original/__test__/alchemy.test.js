@@ -105,6 +105,8 @@ test('取消、非法提交、缺料、离台、背包满都不耗回合；显�
     assert.match(denied.reason, reason)
     assert.equal(rt.toSnapshot(), before)
   }
+  await reject({ type: 'brew' }, /炼金台/)
+  assert.equal(calls, 0)
   await reject(potion, /炼金台/)
   rt.world.curLevel.grid[freeAdjacent(rt)] = T.ALCHEMY
   await reject(potion, /材料不够/)
@@ -117,6 +119,18 @@ test('取消、非法提交、缺料、离台、背包满都不耗回合；显�
   rt.world.bagCapacity++
   assert.equal((await rt.command(potion)).turn.cost, 1)
   assert.equal(calls, 2)
+})
+
+test('材料齐全时，炼金动作也只在炼金台旁显示', async () => {
+  const rt = assemble().newRun({ seed: 27, hero: true })
+  const grid = rt.world.curLevel.grid
+  const pos = freeAdjacent(rt)
+  const tile = grid[pos]
+  await atTable(rt)
+  const actions = ['brew', 'workshop'].map(id => actionSlot(rt, id))
+  for (const action of actions) assert.equal(action.visible(rt), true)
+  grid[pos] = tile
+  for (const action of actions) assert.equal(action.visible(rt), false)
 })
 
 test('裁决替换炼金意图后只执行替代动作，不预扣材料、不记进度', async () => {

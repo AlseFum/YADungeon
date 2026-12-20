@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from 'vue'
+import OptionPicker from '../components/OptionPicker.vue'
+import { computed, ref } from 'vue'
 import { KEYS, readJson, writeJson } from '../session/storage.js'
 
 const text = defineModel({ type: String, required: true })
@@ -11,10 +12,16 @@ const presets = [
 ]
 const saved = readJson(KEYS.debugMacros)
 const mine = ref(Array.isArray(saved) ? saved.filter(row => typeof row?.name === 'string' && typeof row.text === 'string') : [])
-const selected = ref('')
+const options = computed(() => [
+  ...presets.map(row => ({ value: `preset:${row.name}`, label: `自带 · ${row.name}`, row })),
+  ...mine.value.map(row => ({ value: `mine:${row.name}`, label: `我的 · ${row.name}`, row }))
+])
+const selectedKey = ref('')
+const selected = computed(() => options.value.find(option => option.value === selectedKey.value)?.row)
 const message = ref('')
 
-function load() {
+function load(key) {
+  selectedKey.value = key
   text.value = selected.value.text
   message.value = ''
 }
@@ -24,7 +31,7 @@ function commit(records, current, notice) {
     return
   }
   mine.value = records
-  selected.value = current
+  selectedKey.value = current ? `mine:${current.name}` : ''
   message.value = notice
 }
 function save() {
@@ -45,15 +52,7 @@ function remove() {
 
 <template>
   <div class="debug-form">
-    <select v-model="selected" class="debug-select" aria-label="宏记录" @change="load">
-      <option value="" disabled>宏记录</option>
-      <optgroup label="自带">
-        <option v-for="row in presets" :key="row.name" :value="row">{{ row.name }}</option>
-      </optgroup>
-      <optgroup v-if="mine.length" label="我的">
-        <option v-for="row in mine" :key="row.name" :value="row">{{ row.name }}</option>
-      </optgroup>
-    </select>
+    <OptionPicker :model-value="selectedKey" label="宏记录" :options="options" @update:model-value="load" />
     <button type="button" class="item-action" :disabled="!text.trim()" @click="save">保存宏</button>
     <button v-if="mine.includes(selected)" type="button" class="item-action" @click="remove">删除</button>
   </div>

@@ -28,6 +28,14 @@ function clampZoom(value) {
   return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value))
 }
 
+// 短边约 11 格，大屏限制单格尺寸，避免把周围环境放得太大。
+export function entryZoom(canvas, world) {
+  const { w, h, cell } = layoutOf(canvas, world)
+  if (!cell) return MIN_ZOOM
+  const height = h - Math.min(118, h * 0.14) - Math.min(196, h * 0.24)
+  return clampZoom(Math.max(1.25, Math.min(48, Math.min(w, height) / 11) / cell))
+}
+
 export function layoutOf(canvas, world, opts = {}) {
   const rect = canvas.getBoundingClientRect()
   const w = Math.max(1, rect.width)
@@ -63,6 +71,8 @@ export function layoutOf(canvas, world, opts = {}) {
   const cy = Number.isFinite(opts.cy) ? opts.cy : map.height / 2
   let ox = Math.round(w / 2 - cx * cell)
   let oy = Math.round(top + availH / 2 - cy * cell)
+  // 游戏镜头自行约束中心点，允许边缘出生时地图外留白。
+  if (opts.freeCenter) return { w, h, rect, cell, mw, mh, ox, oy }
   ox = mw <= w ? Math.round((w - mw) / 2) : Math.min(0, Math.max(w - mw, ox))
   oy = mh <= availH ? Math.round(top + (availH - mh) / 2) : Math.min(top, Math.max(top + availH - mh, oy))
 

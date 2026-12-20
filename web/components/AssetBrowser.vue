@@ -195,7 +195,7 @@ async function copy() {
 </script>
 
 <template>
-  <section class="debug-section browser" aria-label="材质浏览">
+  <section class="debug-section browser" aria-label="材质预览">
     <div class="controls">
       <input v-model="query" class="debug-input grow" type="search" placeholder="搜索 ID、包、路径、帧名" aria-label="搜索材质">
       <OptionPicker v-model="type" label="材质类型" :options="typeOptions" />

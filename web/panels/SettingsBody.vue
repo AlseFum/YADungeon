@@ -11,7 +11,7 @@ const props = defineProps({
 })
 defineEmits(['title', 'close'])
 
-const pages = { general: '显示', packs: '内容包', options: '玩法参数' }
+const pages = { general: '常规', packs: '内容包', options: '玩法参数' }
 const page = ref(props.initialPage)
 const current = ref(props.inGame && page.value !== 'packs')
 const openPage = key => {
@@ -22,7 +22,8 @@ const openPage = key => {
 const rows = [
   { key: 'motion', label: '动画效果' },
   { key: 'grid', label: '地图网格' },
-  { key: 'showLog', label: '战斗日志浮层' }
+  { key: 'showLog', label: '战斗日志浮层' },
+  { key: 'autoInteract', label: '点击自动交互' }
 ]
 </script>
 
@@ -52,6 +53,7 @@ const rows = [
           :disabled="row.key === 'motion' && systemMotion.reduced"
         />
       </label>
+      <p class="settings-note">视野内没有敌人时，点击楼梯、物品或炼金台，走近后自动上下楼、拾取或打开工坊。</p>
     </div>
     <p v-if="page === 'general' && systemMotion.reduced" class="settings-note settings-note--warn">
       系统已开启“减少动态效果”
