@@ -21,7 +21,7 @@ watch(list, toBottom)
     <div class="log-panel">
       <div class="log-panel__summary">
         <span>第 {{ game.world?.depth ?? 1 }} 层</span>
-        <span>{{ game.world?.now ?? 0 }} 回合</span>
+        <span>{{ Math.round(game.world?.now ?? 0) }} 回合</span>
         <span>{{ game.world?.gold ?? 0 }} 金币</span>
         <span v-if="game.seed != null" class="log-panel__seed">种子 {{ game.seed }}</span>
       </div>

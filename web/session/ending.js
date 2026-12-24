@@ -18,7 +18,7 @@ export function runRecord({ world, content }) {
     achievements: achievementRows(content.achievements, world.achievements).filter(row => row.unlocked),
     depth: world.depth ?? 1,
     gold: world.gold ?? 0,
-    turns: world.now ?? 0,
+    turns: Math.round(world.now ?? 0),
     hp: Math.max(0, hero?.hp ?? 0),
     maxHp: hero?.maxHp ?? 30,
     seed: world.rng?.seed ?? null,

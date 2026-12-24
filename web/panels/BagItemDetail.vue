@@ -41,6 +41,7 @@ const statLines = computed(() => {
 
 function categoryOf(item) {
   if (!item) return '物品'
+  if (item.display?.category) return item.display.category
   if (item.currency) return '货币'
   if (hasTrait(item, 'food')) return '食物'
   if (hasTrait(item, 'explosive')) return '爆炸物'
@@ -112,7 +113,7 @@ function categoryOf(item) {
         @click="emit('drop')"
       >丢弃</button>
     </div>
-    <p v-if="!primaryAction && !canEquip && !equippedSlot && !usages.includes('throw')" class="muted">
+    <p v-if="!description && !primaryAction && !canEquip && !equippedSlot && !usages.includes('throw')" class="muted">
       这件物品现在派不上用场。
     </p>
   </div>

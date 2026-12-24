@@ -13,7 +13,7 @@ const runs = computed(() => game.history ?? [])
 const wins = computed(() => runs.value.filter((run) => outcomeOf(run) === 'win').length)
 const deepest = computed(() => runs.value.reduce((max, run) => Math.max(max, run.deepest ?? run.depth ?? 1), 0))
 const gold = computed(() => runs.value.reduce((sum, run) => sum + (run.gold ?? 0), 0))
-const turns = computed(() => runs.value.reduce((sum, run) => sum + (run.turns ?? 0), 0))
+const turns = computed(() => Math.round(runs.value.reduce((sum, run) => sum + (run.turns ?? 0), 0)))
 
 function when(at) {
   if (!at) return '—'
@@ -94,7 +94,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           <span class="archive-row__depth">第 {{ run.depth ?? 1 }} 层</span>
           <span>{{ run.hp ?? 0 }}/{{ run.maxHp ?? 30 }}</span>
           <span>{{ run.gold ?? 0 }}</span>
-          <span>{{ run.turns ?? 0 }}</span>
+          <span>{{ Math.round(run.turns ?? 0) }}</span>
           <span class="archive-row__when">{{ when(run.at) }}</span>
         </button>
       </section>

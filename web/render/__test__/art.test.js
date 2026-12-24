@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { FOES } from '../../../content/original/base-foes.js'
-import { assets } from '../../../content/core/assets.js'
+import { assets } from '../../../content/core.js'
 import { filmFromJson, frameAt } from '../art.js'
 
 const ROOT = new URL('../../../public/', import.meta.url)

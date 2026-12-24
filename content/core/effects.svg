@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="16" viewBox="0 0 48 16" shape-rendering="crispEdges">
-  <g transform="translate(0 0)"><path fill="#aaa4a1" d="M2 14l2-9 2 7 2-10 2 10 2-7 2 9z"/><path fill="#e56c4a" d="M2 13h12v2H2z"/></g>
-  <g transform="translate(16 0)"><path fill="#88ce49" d="M4 2h8v2h2v7h-3v3H5v-3H2V4h2z"/><path fill="#203724" d="M4 6h3v3H4zm5 0h3v3H9z"/></g>
-  <g transform="translate(32 0)"><path fill="#ffe07a" d="M9 1L3 9h4l-1 6 7-9H9z"/></g>
-</svg>

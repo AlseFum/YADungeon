@@ -14,7 +14,7 @@
   `engine/systems/`：内建游戏系统与命令路由；`engine/world/`：世界状态、引用、地图生成。
 - 浏览器与 Bot 通过 `engine/api/` 使用引擎。Web 只有 `web/session/` 直接引用引擎，组件和渲染器从
   `web/session/engine.js` 获取查询和事件接口。世界状态以 engine 为准，玩家操作走 `runtime.command`，不直接改 world。
-- `content/` 目录：`core/` 与 `original/` 是默认启用的正式内容包；`examples/demo/`
+- `content/` 目录：`core.js` 与 `original/` 是默认启用的正式内容包；`examples/demo/`
   是只依赖 `core` 的独立示例包（外观、药箱、深层与结局测试），与 `original` 互不依赖。
   默认 manifest 是 `['core', 'original']`。
   `original` 是十层内容：敌人池和深度缩放在 `regions.js` / `spawn.js`，Boss 在 `bosses.js`，

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { assemble } from '../../../engine/api/index.js'
+import { assemble } from '../../engine/api/index.js'
 
 test('单独启用 core 只生成一间空房和空手英雄，读档仍可用', () => {
   const rt = assemble({ manifest: ['core'] }).newRun({ hero: true, seed: 1 })

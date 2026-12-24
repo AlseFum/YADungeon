@@ -97,7 +97,7 @@ function metaOf(world) {
     hp: hero?.hp ?? 0,
     maxHp: hero?.maxHp ?? 0,
     gold: world.gold ?? 0,
-    turns: world.now ?? 0,
+    turns: Math.round(world.now ?? 0),
     seed: world.rng?.seed ?? null,
     savedAt: Date.now()
   }

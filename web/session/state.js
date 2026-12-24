@@ -80,7 +80,8 @@ export function itemOf(id, world = game.world) {
 export function pushLog(text) {
   if (text == null) return
   const line = String(text)
-  logs.push({ id: ++logSeq, text: line, turn: game.world?.now ?? 0 })
+  // 时间可以带小数（速度倍率会产生非整数耗时），界面上只显示整回合。
+  logs.push({ id: ++logSeq, text: line, turn: Math.round(game.world?.now ?? 0) })
   if (logs.length > MAX_LOGS) logs.splice(0, logs.length - MAX_LOGS)
 }
 

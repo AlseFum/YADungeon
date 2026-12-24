@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { textureStyle } from '../session/texture.js'
 import GameIcon from './GameIcon.vue'
+import OptionPicker from './OptionPicker.vue'
 import RankBoard from './RankBoard.vue'
 import ItemGlyph from './ItemGlyph.vue'
 import ContentSlot from './ContentSlot.vue'
@@ -156,6 +157,8 @@ const optionValue = (choice) => {
         <GameIcon v-if="node.icon" :name="node.icon" :size="18" />
         {{ resolve(node.text ?? node.label) }}
       </button>
+      <OptionPicker v-else-if="node.type === 'optionPicker'" v-model="field"
+        :label="node.label" :options="choices" :steps="node.steps" :inert="disabled" />
       <label v-else-if="['input', 'select', 'toggle'].includes(node.type)" class="cv-field">
         <span>{{ node.label ?? node.text ?? context.option?.label ?? context.option?.title }}</span>
         <select v-if="node.type === 'select'" v-model="field" :disabled="disabled">

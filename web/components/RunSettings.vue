@@ -74,7 +74,8 @@ const togglePack = (id, checked) => {
 
 const locked = def => Object.hasOwn(def, 'lock') || def.edit === 'locked' || def.edit === 'preset'
 const profession = computed(() => {
-  const def = preview.value?.options['core.profession']
+  const options = preview.value?.options ?? {}
+  const def = options['core.profession'] ?? Object.values(options).find(d => d.ui?.summary && optionState(d, values.value).visible)
   return def?.choices?.find(choice => choice.id === values.value[def.id])
 })
 const groups = computed(() => {

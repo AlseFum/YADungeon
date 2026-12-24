@@ -5,6 +5,7 @@ import {
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { act, bindQuickSlot, closePanel, game, heroOf, tracked } from '../session/game.js'
 import { DRAG_THRESHOLD, beginDrag } from '../session/drag.js'
+import GameIcon from '../components/GameIcon.vue'
 import PixelPanel from '../components/PixelPanel.vue'
 import ItemGlyph from '../components/ItemGlyph.vue'
 import BagItemDetail from './BagItemDetail.vue'
@@ -29,7 +30,7 @@ const backpack = tracked(() => inventoryOf(game.world, hero.value))
 const carriedBags = tracked(() => carriedBagsOf(game.world, hero.value))
 const mainItems = computed(() => backpack.value.filter((item) => !isBagItem(item)))
 const activeBag = computed(() => carriedBags.value.find((bag) => bag.id === activeBagId.value) ?? null)
-const contents = computed(() => (activeBag.value ? bagContentsOf(game.world, activeBag.value) : mainItems.value))
+const contents = tracked(() => (activeBag.value ? bagContentsOf(game.world, activeBag.value) : mainItems.value))
 const tabs = computed(() => {
   const list = [{ id: null, label: '背包', count: mainItems.value.length, bag: null }]
   for (const bag of carriedBags.value) {
@@ -193,7 +194,7 @@ function storeItem() {
   >
     <template #meta>
       <span class="inventory-gold" title="金币">
-        <ItemGlyph :item="{ kind: 'item.gold' }" :size="13" />
+        <GameIcon name="coin" :size="13" />
         {{ game.world?.gold ?? 0 }}
       </span>
     </template>

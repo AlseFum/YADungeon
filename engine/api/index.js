@@ -2,10 +2,11 @@ import { ROOMS, LAYOUTS, DECORATES } from '../world/map/gen/registry.js'
 import { compileContent } from '../packs/index.js'
 import { resolveManifest } from '../packs/manifest.js'
 import { Packs, registerPacks } from '../packs/registry.js'
-import { core } from '../../content/core/index.js'
+import { core } from '../../content/core.js'
 import { demo } from '../../content/examples/demo/index.js'
 import { tides } from '../../content/examples/tides/index.js'
 import { original } from '../../content/original/index.js'
+import { vanitas } from '../../content/vanitas/index.js'
 import { createRuntime } from '../runtime/runtime.js'
 import { systemListeners } from '../systems/index.js'
 import { DAMAGE_LISTENERS } from '../runtime/damage.js'
@@ -26,7 +27,7 @@ export { defineJsonPack, installJsonPack } from '../packs/json.js'
 export { factoryMessage } from '../packs/signature.js'
 export { resolveManifest } from '../packs/manifest.js'
 
-const CORE_PACKS = [core, original, demo, tides]
+const CORE_PACKS = [core, original, vanitas, demo, tides]
 export const DEFAULT_MANIFEST = Object.freeze(['core', 'original'])
 
 // 内建 pack 注册进静态表；之后 compileContent 按 manifest 的 id 取。
